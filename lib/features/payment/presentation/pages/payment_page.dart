@@ -1,4 +1,4 @@
-import 'package:factory_pattern_example/features/payment/services/payment_service.dart';
+import 'package:factory_pattern_example/features/payment/services/bad_payment_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -85,7 +85,7 @@ class _PaymentPageState extends State<PaymentPage> {
         : 'Pay ${widget.amount.toStringAsFixed(0)} EGP';
 
     return BlocProvider(
-      create: (_) => PaymentCubit(PaymentService()),
+      create: (_) => PaymentCubit(BadPaymentService()),
       child: Scaffold(
         appBar: AppBar(title: Text(widget.paymentType.title)),
         body: SafeArea(

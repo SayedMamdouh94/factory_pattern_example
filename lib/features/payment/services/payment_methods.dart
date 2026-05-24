@@ -1,20 +1,16 @@
-import 'package:factory_pattern_example/features/payment/services/payment_method.dart';
-
 import '../models/payment_result.dart';
 
 String _generateTransactionId(String prefix) {
   return '$prefix-${DateTime.now().millisecondsSinceEpoch}';
 }
 
-class CardPayment implements PaymentMethod {
-  @override
+class CardPayment {
   Future<PaymentResult> pay({
     required double amount,
-    required Map<String, String> data,
+    required String cardNumber,
+    required String expiryDate,
+    required String cvv,
   }) async {
-    final cardNumber = data['cardNumber'] ?? '';
-    final expiryDate = data['expiryDate'] ?? '';
-    final cvv = data['cvv'] ?? '';
     await Future.delayed(const Duration(seconds: 1));
 
     return PaymentResult(
@@ -28,13 +24,11 @@ class CardPayment implements PaymentMethod {
   }
 }
 
-class WalletPayment implements PaymentMethod {
-  @override
+class WalletPayment {
   Future<PaymentResult> pay({
     required double amount,
-    required Map<String, String> data,
+    required String phoneNumber,
   }) async {
-    final phoneNumber = data['phoneNumber'] ?? '';
     await Future.delayed(const Duration(seconds: 1));
 
     return PaymentResult(
@@ -48,13 +42,11 @@ class WalletPayment implements PaymentMethod {
   }
 }
 
-class CashPayment implements PaymentMethod {
-  @override
+class CashPayment {
   Future<PaymentResult> pay({
     required double amount,
-    required Map<String, String> data,
+    required String deliveryAddress,
   }) async {
-    final deliveryAddress = data['deliveryAddress'] ?? '';
     await Future.delayed(const Duration(milliseconds: 700));
 
     return PaymentResult(

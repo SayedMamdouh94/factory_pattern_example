@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../models/payment_type.dart';
-import '../services/payment_service.dart';
+import '../services/bad_payment_service.dart';
 import 'payment_state.dart';
 
 class PaymentCubit extends Cubit<PaymentState> {
-  final PaymentService _paymentService;
+  final BadPaymentService _paymentService;
 
   PaymentCubit(this._paymentService) : super(PaymentInitial());
 
